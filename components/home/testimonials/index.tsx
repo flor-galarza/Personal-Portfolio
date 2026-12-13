@@ -12,7 +12,7 @@ import { useTestimonials } from "@/hooks/use-testimonials";
 import { DATA } from "@/data";
 
 export const TestimonialsSection = () => {
-  const { sectionTitle, sectionDescription, items } = DATA.home.testimonials;
+  const { sectionTitle, sectionDescription, items } = DATA.testimonials;
   const {
     currentIndex,
     direction,
@@ -24,6 +24,8 @@ export const TestimonialsSection = () => {
 
   const isMobile = useIsMobile();
   const currentTestimonial = items[currentIndex] || items[0];
+
+  if (!currentTestimonial) return null;
 
   return (
     <section className="py-20 bg-background bg-gradient-to-b from-background to-content2">
@@ -114,7 +116,7 @@ export const TestimonialsSection = () => {
             )}
 
             <div className="flex items-center gap-2">
-              {items.map((_, index) => (
+              {items.map((_: unknown, index: number) => (
                 <motion.button
                   key={index}
                   animate={index === currentIndex ? "active" : "inactive"}

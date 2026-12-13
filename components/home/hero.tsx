@@ -41,12 +41,16 @@ export const HeroSection = ({
         >
           <motion.h1
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary-500 to-secondary-500 dark:from-cyan-200 dark:to-cyan-300 bg-clip-text text-transparent"
+            className="text-left mb-6 flex flex-col gap-1 bg-gradient-to-r from-primary-500 to-secondary-500 dark:from-cyan-200 dark:to-cyan-300 bg-clip-text text-transparent"
             initial={{ opacity: 0, y: 20 }}
             transition={{ delay: 0.2, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
-            Hi, I&apos;m {name} &mdash; I design &amp; code modern web
-            experiences.
+            <span className="text-lg md:text-2xl font-medium tracking-normal">
+              Hi, I&apos;m
+            </span>
+            <span className="text-4xl md:text-6xl font-bold leading-tight">
+              {name || "Florencia Galarza Maumary"}
+            </span>
           </motion.h1>
 
           <motion.p

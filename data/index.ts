@@ -1,212 +1,159 @@
 export const DATA = {
   home: {
     hero: {
-      name: "Sofiane Bahmed",
-      title: "Full stack developer & UI/UX Designer",
+      name: "Florencia Galarza Maumary",
+      title: "Data Scientist & Full Stack Developer",
       subtitle:
-        "I build fast, accessible and visually engaging web experiences.",
+        "I transform data into actionable insights and build scalable web applications.",
     },
-    skills: {
-      sectionTitle: "Skills & Expertise",
-      sectionDescription:
-        " Specialized in creating modern digital experiences with cutting-edge technologies",
-      overview: [
-        {
-          name: "UI/UX Design",
-          level: 95,
-          icon: "lucide:layout-dashboard",
-          color: "primary",
-        },
-        {
-          name: "Frontend Development",
-          level: 90,
-          icon: "lucide:code",
-          color: "secondary",
-        },
-        {
-          name: "Mobile Development",
-          level: 85,
-          icon: "lucide:smartphone",
-          color: "success",
-        },
-        {
-          name: "Motion Design",
-          level: 88,
-          icon: "lucide:video",
-          color: "warning",
-        },
-      ],
-    },
-    testimonials: {
-      sectionTitle: "Client Testimonials",
-      sectionDescription: "What clients say about working together",
-      items: [
-        {
-          id: 1,
-          name: "Sarah Johnson",
-          role: "Product Manager at TechNova",
-          content:
-            "The design system created for our SaaS platform reduced our development time by 40% while improving consistency across all our products. The attention to accessibility standards was particularly impressive.",
-          avatar: "https://img.heroui.chat/image/avatar?w=100&h=100&u=1",
-        },
-        {
-          id: 2,
-          name: "Michael Chen",
-          role: "CTO at StartUpGrid",
-          content:
-            "Working with this team transformed our mobile app's user retention by 35% in just three months. Their data-driven design approach helped us identify pain points we didn't even know existed.",
-          avatar: "https://img.heroui.chat/image/avatar?w=100&h=100&u=2",
-        },
-        {
-          id: 3,
-          name: "David Rodriguez",
-          role: "UX Director at FinTech Global",
-          content:
-            "The dashboard redesign resulted in a 50% reduction in support tickets. Their ability to balance complex financial data with clean visualization is unmatched in the industry.",
-          avatar: "https://img.heroui.chat/image/avatar?w=100&h=100&u=3",
-        },
-        {
-          id: 4,
-          name: "Priya Patel",
-          role: "E-commerce Manager at StyleHub",
-          content:
-            "Our conversion rate increased by 28% after implementing their checkout flow redesign. They understood our international user base better than our internal team.",
-          avatar: "https://img.heroui.chat/image/avatar?w=100&h=100&u=4",
-        },
-        {
-          id: 5,
-          name: "James Wilson",
-          role: "Head of Product at HealthTrack",
-          content:
-            "The healthcare app we built together received FDA approval largely due to its intuitive patient interface. Their understanding of regulatory requirements saved us months of rework.",
-          avatar: "https://img.heroui.chat/image/avatar?w=100&h=100&u=5",
-        },
-        {
-          id: 6,
-          name: "Lisa Nguyen",
-          role: "Marketing Director at EduTech Solutions",
-          content:
-            "Our user onboarding completion rate went from 65% to 92% after their redesign. The way they simplified complex educational concepts into clear interfaces was remarkable.",
-          avatar: "https://img.heroui.chat/image/avatar?w=100&h=100&u=6",
-        },
-        {
-          id: 7,
-          name: "Thomas Okafor",
-          role: "Founder at AgriTech Africa",
-          content:
-            "They designed an agricultural monitoring app that works perfectly even in low-connectivity rural areas. Cultural sensitivity and technical innovation in perfect balance.",
-          avatar: "https://img.heroui.chat/image/avatar?w=100&h=100&u=7",
-        },
-      ],
-    },
+  },
+  skills: {
+    sectionTitle: "Skills & Expertise",
+    sectionDescription:
+      "Focused on project coordination, data & analytics, CI/CD automation, and full-stack & mobile development to deliver structured, high-impact solutions.",
+    overview: [
+      {
+        name: "Data & Analytics",
+        level: 92,
+        icon: "lucide:database",
+        color: "primary" as const,
+      },
+      {
+        name: "Project Management & Agile",
+        level: 90,
+        icon: "lucide:kanban",
+        color: "secondary" as const,
+      },
+      {
+        name: "Full-Stack & Mobile Dev",
+        level: 88,
+        icon: "lucide:code",
+        color: "primary" as const,
+      },
+      {
+        name: "CI/CD & Automation",
+        level: 86,
+        icon: "lucide:workflow",
+        color: "secondary" as const,
+      },
+    ],
+  },
+  testimonials: {
+    sectionTitle: "Recommendations",
+    sectionDescription:
+      "Words from professors and mentors on my academic work, research, and team projects",
+    items: [
+      {
+        id: 1,
+        name: "Ing. José A. Fernández",
+        role: "Professor at UTN-FRRe & Software Development Lead at Desarrollos NEA",
+        content:
+          "In Software Development and as mentor during the Huawei ICT Competition—where Florencia achieved 1st place in Latin America and 2nd place globally in China in Computing—she stood out for her analytical ability, teamwork, resilience, and dedication under high-demand scenarios.",
+        avatar: "https://img.heroui.chat/image/avatar?w=100&h=100&u=1",
+      },
+      {
+        id: 2,
+        name: "Liliana Raquel Cuenca Pletsch",
+        role: "Universidad Tecnológica Nacional (UTN-FRRe)",
+        content:
+          "Throughout her work as a research fellow at CInApTIC on agile software processes and in academic and high-level competitions such as the Huawei ICT Competition, Florencia demonstrated strong commitment, initiative, leadership, and an analytical mindset.",
+        avatar: "https://img.heroui.chat/image/avatar?w=100&h=100&u=2",
+      },
+    ],
   },
   about: {
     profile: {
-      name: "Sofiane Bahmed",
-      title: "Full Stack Developer",
-      image:
-        "https://res.cloudinary.com/devq06psf/image/upload/v1750626923/chic_soba_bkhd8o.png",
+      name: "Florencia Galarza Maumary",
+      title: "Information Systems Engineering Student & Project / Data Enthusiast",
+      image: "/profile.jpg", // Reemplaza por la URL o ruta de tu foto
       description: [
-        "I'm a creative full-stack developer with a passion for UI/UX design and clean code. I focus on building beautiful, functional, and high-performance websites and web apps.",
-        "My approach is both technical and aesthetic — I enjoy turning complex problems into elegant user experiences. I work primarily with modern frameworks like React, Vite, and TailwindCSS.",
-        "Outside of code, I enjoy motion design, product strategy, and always pushing the boundaries of front-end development.",
+        "Final-year Information Systems Engineering student (UTN, Argentina) and DAAD KOSPIE scholarship holder, currently spending the 2026/27 academic year at TU Dresden after an intensive German course at the Herder-Institut Leipzig.",
+        "My studies in advanced agile methods, data engineering, and systems development—together with team projects such as Vito and Esnal—have given me a solid foundation in planning, coordinating, and delivering work.",
+        "As a second-place finisher at the Huawei ICT Competition Global Final, I enjoy organizing teams, performing under tight deadlines, and contributing across project management, data analytics, and software development.",
       ],
     },
     education: [
       {
-        title: "High School of Art and Design",
-        date: "2003 - 2006",
-        icon: "mdi:palette",
-        description:
-          "Focused on foundational art and visual design principles, which sparked my early interest in creative problem solving. Explored traditional media, digital illustration, and visual storytelling.",
-      },
-      {
-        title: "University of Technology and Design",
-        date: "2006 - 2010",
-        icon: "mdi:school",
-        description:
-          "Earned a Bachelor's degree in Computer Science with a minor in Design. Gained strong skills in software development, user interface engineering, data structures, and human-computer interaction.",
-      },
-      {
-        title: "Institute of Interactive Media",
-        date: "2011 - 2012",
+        title:
+          "Technische Universität Dresden — Exchange Semester (Computer Science)",
+        date: "10/2026 - 03/2027",
         icon: "mdi:school-outline",
         description:
-          "Completed a Master's degree specializing in UX/UI Design and Front-End Development. Merged technical expertise with visual communication to design user-centered digital products and prototypes.",
+          "Exchange semester at the Faculty of Computer Science in Dresden, Germany, with coursework in Machine Learning, Deep Learning for Vision, and Scalable Data Engineering.",
+      },
+      {
+        title:
+          "Universidad Tecnológica Nacional (UTN) — B.Sc. Information Systems Engineering",
+        date: "03/2022 - 12/2027 (expected)",
+        icon: "mdi:school",
+        description:
+          "Final-semester student focused on Data Analysis, Software Engineering and Quality, Systems Design and Development, Agile Methods, and Information Systems Management.",
+      },
+      {
+        title:
+          "UEGP N° 19 'Don Bosco' — Secondary School Diploma (Natural Sciences)",
+        date: "03/2017 - 12/2021",
+        icon: "mdi:palette",
+        description:
+          "Completed secondary education with a focus on Natural Sciences in Resistencia, Argentina.",
       },
     ],
     experience: [
       {
-        title: "Creative Director",
-        date: "2018 - Present",
+        title: "Freelance Software Developer — Esnal (Insurance Broker)",
+        date: "03/2026 - 10/2026",
         icon: "mdi:briefcase",
         description:
-          "Lead creative and development teams to build digital experiences that combine innovation with user empathy. Oversee branding, UI/UX strategy, and development pipelines for tech startups and clients.",
+          "Developed a quotation and management system automating insurance quotes across multiple insurer portals in a Scrum team using Jira, ClickUp, Astro, React, and TypeScript.",
       },
       {
-        title: "Senior UX Engineer",
-        date: "2015 - 2018",
+        title:
+          "Research Fellow — Machine Learning for Adsorption Data (GISTAQ, UTN)",
+        date: "04/2025 - 12/2025",
         icon: "mdi:monitor-dashboard",
         description:
-          "Designed and implemented high-fidelity web interfaces using React, Figma, and Tailwind. Collaborated cross-functionally with developers and designers to craft intuitive user flows and interactions.",
+          "Applied machine learning to experimental plug-flow adsorption reactor data to estimate breakthrough curves for drinking-water pollutant removal in an interdisciplinary chemistry and CS team.",
       },
       {
-        title: "Front-End Developer & Designer",
-        date: "2012 - 2015",
+        title: "Teaching Assistant — Algorithms and Data Structures (UTN)",
+        date: "03/2023 - 12/2025",
         icon: "mdi:code-tags",
         description:
-          "Developed responsive websites and applications with a focus on accessibility, visual aesthetics, and performance. Delivered pixel-perfect interfaces from wireframes to production code.",
+          "Supported instructors in lectures and grading while mentoring students in programming fundamentals and algorithmic problem solving.",
       },
     ],
     technologies: {
-      frontend: {
+      dataAndAnalytics: {
         description:
-          "I craft dynamic, responsive UIs using modern JavaScript frameworks and CSS tools.",
+          "I work with Python data stacks, SQL, ETL pipelines, data warehousing, and BI dashboards.",
         tools: [
-          { name: "React", icon: "logos:react" },
-          { name: "Next.js", icon: "skill-icons:nextjs-dark" },
-          { name: "Tailwind", icon: "logos:tailwindcss-icon" },
-          { name: "TypeScript", icon: "logos:typescript-icon" },
-          { name: "HTML5", icon: "logos:html-5" },
-          { name: "CSS3", icon: "logos:css-3" },
-        ],
-      },
-      backend: {
-        description:
-          "I build fast APIs and scalable backends using Node.js, Bun, and Python.",
-        tools: [
-          { name: "Node.js", icon: "logos:nodejs-icon" },
-          { name: "Bun", icon: "logos:bun" },
           { name: "Python", icon: "logos:python" },
           { name: "MySQL", icon: "logos:mysql-icon" },
-          { name: "PostgresSQL", icon: "logos:postgresql" },
-          { name: "OpenAI", icon: "simple-icons:openai" },
+          { name: "PostgreSQL", icon: "logos:postgresql" },
+          { name: "PyTorch", icon: "logos:pytorch-icon" },
+          { name: "Power BI", icon: "logos:microsoft-power-bi" },
+          { name: "Jupyter", icon: "logos:jupyter" },
         ],
       },
-      uiUx: {
+      softwareAndDevops: {
         description:
-          "I design smooth, user-centered interfaces and high-fidelity prototypes.",
+          "I develop web and mobile applications and automate CI/CD workflows across Git and cloud tools.",
         tools: [
-          { name: "Figma", icon: "logos:figma" },
-          { name: "Framer", icon: "simple-icons:framer", color: "#0055FF" },
-          { name: "Notion", icon: "logos:notion-icon" },
+          { name: "TypeScript", icon: "logos:typescript-icon" },
+          { name: "JavaScript", icon: "logos:javascript" },
+          { name: "React", icon: "logos:react" },
+          { name: "Git", icon: "logos:git-icon" },
+          { name: "GitHub", icon: "logos:github-icon" },
+          { name: "Docker", icon: "logos:docker-icon" },
         ],
       },
-      graphicDesign: {
+      projectManagement: {
         description:
-          "My graphic work includes logos, branding, and posters using Adobe Suite.",
+          "I coordinate agile sprints, backlogs, documentation, and QA across engineering teams.",
         tools: [
-          { name: "Photoshop", icon: "logos:adobe-photoshop" },
-          { name: "Illustrator", icon: "logos:adobe-illustrator" },
-        ],
-      },
-      motionDesign: {
-        description:
-          "I animate UI flows and cinematic intros using After Effects and Blender.",
-        tools: [
-          { name: "After Effects", icon: "logos:adobe-after-effects" },
-          { name: "Premiere Pro", icon: "logos:adobe-premiere" },
-          { name: "Blender", icon: "logos:blender" },
+          { name: "Jira", icon: "logos:jira" },
+          { name: "Confluence", icon: "logos:confluence" },
+          { name: "Linux", icon: "logos:linux-tux" },
         ],
       },
     },
@@ -214,241 +161,109 @@ export const DATA = {
   projects: {
     sectionTitle: "Featured Projects",
     sectionDescription:
-      "A selection of my recent projects showcasing UI/UX design and development expertise",
+      "A selection of my projects across data engineering, health & web applications, and CI/CD automation",
     work: [
       {
         id: 1,
-        title: "Digital Banking App",
+        title: "Insurance Data Warehouse",
         description:
-          "A streamlined digital banking interface emphasizing clarity, speed, and intuitive design.",
-        image: "https://img.heroui.chat/image/dashboard?w=600&h=400&u=1",
+          "ETL pipeline in Python integrating CSV insurance data into a dimensional model on MySQL with Metabase analytics.",
+        image: "/DataWareHouse/9.png",
         gallery: [
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=1",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=1-1",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=1-2",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=1-3",
+          "/DataWareHouse/2.png",
+          "/DataWareHouse/5.png",
+          "/DataWareHouse/6.png",
+          "/DataWareHouse/9.png",
+          "/DataWareHouse/15.png",
+          "/DataWareHouse/23.png",
+          "/DataWareHouse/25.png",
+          "/DataWareHouse/34.png",
+          "/DataWareHouse/35.png",
+          "/DataWareHouse/40.png",
+          "/DataWareHouse/41.png",
+          "/DataWareHouse/43.png",
+          "/DataWareHouse/47.png",
+          "/DataWareHouse/49.png",
         ],
-        category: "Applications",
+        category: "Data & Analytics",
         details:
-          "A feature-rich digital banking app built with React and TailwindCSS, integrating seamless animations via Framer Motion. Designed with a mobile-first approach and a modular component system powered by TypeScript and Vite.",
-        github: "https://github.com",
-        live: "https://example.com",
+          "Developed and tuned components of a Python ETL pipeline that ingests insurance data from CSV files, cleans it, and organizes it into a dimensional model on MySQL, paired with analytical queries and Metabase visualizations to explore policies and claims.",
+        github: "https://github.com/IanNunez21/DataWarehouse_Seguros",
         tech: [
-          { name: "React", icon: "logos:react" },
-          { name: "TailwindCSS", icon: "logos:tailwindcss-icon" },
-          { name: "TypeScript", icon: "logos:typescript-icon" },
-          { name: "Expo", icon: "simple-icons:expo" },
+          { name: "Python", icon: "logos:python" },
+          { name: "MySQL", icon: "logos:mysql-icon" },
+          { name: "SQL", icon: "mdi:database" },
+          { name: "Metabase", icon: "mdi:chart-bar" },
         ],
       },
       {
         id: 2,
-        title: "E-commerce Platform",
+        title: "Vito — Health Monitoring Mobile App",
         description:
-          "Scalable and responsive online store with dynamic product filtering and intuitive cart management.",
-        image: "https://img.heroui.chat/image/dashboard?w=600&h=400&u=2",
+          "Mobile health app aggregating Google Health Connect metrics into dashboards, trends, and smart alerts.",
+        image: "/vito/3.jpg",
         gallery: [
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=2",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=2-1",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=2-2",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=2-3",
+          "/vito/3.jpg",
+          "/vito/4.jpg",
+          "/vito/5.jpg",
+          "/vito/6.jpg",
+          "/vito/7.jpg",
+          "/vito/8.jpg",
+          "/vito/1.jpg",
+          "/vito/2.jpg",
         ],
-        category: "Web Development",
+        category: "Applications",
         details:
-          "A fully functional e-commerce platform built with React and TailwindCSS. Features product listings, advanced filters, cart and checkout system, and a modern UI with responsive design for all devices.",
-        github: "https://github.com",
-        live: "https://example.com",
+          "Collaborated on a mobile application that collects health metrics from Google Health Connect and presents them as dashboards, trends, and alerts, contributing to the machine-learning-oriented data structure and its synchronization with Supabase models and schema.",
+        github: "https://github.com/VITO-org/Vito-App-Android",
         tech: [
-          { name: "React", icon: "logos:react" },
-          { name: "TailwindCSS", icon: "logos:tailwindcss-icon" },
+          { name: "React Native", icon: "logos:react" },
           { name: "TypeScript", icon: "logos:typescript-icon" },
-          { name: "PostgreSQL", icon: "logos:postgresql" },
+          { name: "Kotlin", icon: "logos:kotlin-icon" },
+          { name: "Health Connect", icon: "mdi:heart-pulse" },
+          { name: "Supabase", icon: "logos:supabase-icon" },
         ],
       },
       {
         id: 3,
-        title: "Travel Booking System",
+        title: "CI/CD Workflow Automation",
         description:
-          "Comprehensive booking platform for flights, hotels, and rentals with live availability.",
-        image: "https://img.heroui.chat/image/dashboard?w=600&h=400&u=3",
-        gallery: [
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=3",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=3-1",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=3-2",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=3-3",
-        ],
-        category: "Web Development",
+          "Automated build validation, staging/production deployments, and Jira task status synchronization.",
+        image: "/CICD/1.jpeg",
+        gallery: ["/CICD/1.jpeg"],
+        category: "DevOps & Automation",
         details:
-          "A modern travel booking system built with Next.js and TailwindCSS. Users can search and book flights, hotels, and car rentals with real-time availability and intuitive UI components powered by HeroUI.",
-        github: "https://github.com",
-        live: "https://example.com",
+          "Configured and improved continuous integration and delivery pipelines for web and mobile projects, covering code and build checks, automated deployments to staging and production, and Jira issue status synchronization.",
+        github: "https://github.com/flor-galarza/utn-conversorUnidades-CI",
         tech: [
-          { name: "Next.js", icon: "skill-icons:nextjs-dark" },
-          { name: "TailwindCSS", icon: "logos:tailwindcss-icon" },
+          { name: "GitHub Actions", icon: "logos:github-actions" },
+          { name: "Node.js", icon: "logos:nodejs-icon" },
           { name: "TypeScript", icon: "logos:typescript-icon" },
+          { name: "Gradle", icon: "logos:gradle" },
+          { name: "Jira", icon: "logos:jira" },
+          { name: "Render", icon: "simple-icons:render" },
+          { name: "Netlify", icon: "logos:netlify-icon" },
         ],
       },
       {
         id: 4,
-        title: "AI Chat Assistant",
+        title: "Chaco Sculpture Biennial Web Platform",
         description:
-          "Smart customer support assistant with contextual awareness and real-time replies.",
-        image: "https://img.heroui.chat/image/dashboard?w=600&h=400&u=4",
-        gallery: [
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=4",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=4-1",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=4-2",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=4-3",
-        ],
-        category: "Applications",
-        details:
-          "AI-powered chat assistant developed with React and TailwindCSS. Integrated with OpenAI’s GPT API for contextual conversations, deployed via Vercel with real-time response and adaptive UI.",
-        github: "https://github.com",
-        live: "https://example.com",
-        tech: [
-          { name: "React", icon: "logos:react" },
-          { name: "TailwindCSS", icon: "logos:tailwindcss-icon" },
-          { name: "OpenAI API", icon: "simple-icons:openai" },
-          { name: "Vercel", icon: "simple-icons:vercel" },
-        ],
-      },
-      {
-        id: 5,
-        title: "Portfolio API & CMS",
-        description:
-          "Headless API backend with admin-friendly CMS capabilities.",
-        image: "https://img.heroui.chat/image/dashboard?w=600&h=400&u=5",
-        gallery: [
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=5",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=5-1",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=5-2",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=5-3",
-        ],
-        category: "Backend Services",
-        details:
-          "A modular REST API built with Node.js and Express, powering dynamic portfolio websites. It includes JWT-based authentication, MySQL integration, and a Swagger-documented CMS interface for easy content management by non-developers.",
-        github: "https://github.com",
-        tech: [
-          { name: "Node.js", icon: "logos:nodejs-icon" },
-          { name: "MySQL", icon: "logos:mysql-icon" },
-          { name: "JWT", icon: "simple-icons:jsonwebtokens" },
-          { name: "Swagger", icon: "simple-icons:swagger" },
-        ],
-      },
-      {
-        id: 6,
-        title: "Fitness Tracker App",
-        description:
-          "Monitor workouts, calorie intake, and goals in one place.",
-        image: "https://img.heroui.chat/image/dashboard?w=600&h=400&u=6",
-        gallery: [
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=6",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=6-1",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=6-2",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=6-3",
-        ],
-        category: "Applications",
-        details:
-          "A cross-platform fitness application developed with React Native and styled using TailwindCSS via Expo. It offers calorie tracking, workout logging, analytics via charts, and custom goal-setting—all within a mobile-optimized interface.",
-        github: "https://github.com",
-        live: "https://example.com",
-        tech: [
-          { name: "React Native", icon: "logos:react" },
-          { name: "TailwindCSS", icon: "logos:tailwindcss-icon" },
-          { name: "Expo", icon: "simple-icons:expo" },
-        ],
-      },
-      {
-        id: 7,
-        title: "Content Scheduler",
-        description:
-          "Plan, schedule, and automate your social media posts effortlessly.",
-        image: "https://img.heroui.chat/image/dashboard?w=600&h=400&u=7",
-        gallery: [
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=7",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=7-1",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=7-2",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=7-3",
-        ],
-        category: "Applications",
-        details:
-          "A productivity app designed for content creators featuring calendar syncing, automated post publishing, rich media previews, and cloud synchronization for seamless cross-device access.",
-        github: "https://github.com",
-        live: "https://example.com",
-        tech: [
-          { name: "Next.js", icon: "skill-icons:nextjs-dark" },
-          { name: "MySQL", icon: "logos:mysql-icon" },
-          { name: "TailwindCSS", icon: "logos:tailwindcss-icon" },
-        ],
-      },
-      {
-        id: 8,
-        title: "Real Estate Dashboard",
-        description:
-          "Comprehensive dashboard to manage properties, leads, and sales pipelines effectively.",
-        image: "https://img.heroui.chat/image/dashboard?w=600&h=400&u=8",
-        gallery: [
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=8",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=8-1",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=8-2",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=8-3",
-        ],
+          "Full-stack platform for events, artists, and sculptures with role-based auth, gallery browsing, and voting.",
+        image: "/Bienal/4.jpg",
+        gallery: ["/Bienal/1.png", "/Bienal/2.png", "/Bienal/3.png", "/Bienal/4.jpg"],
         category: "Web Development",
         details:
-          "An admin panel tailored for real estate professionals featuring interactive data visualizations, lead tracking, and CRM system integrations to streamline client and property management.",
-        github: "https://github.com",
-        live: "https://example.com",
+          "Full-stack platform to manage events, artists, and artworks with role-based authentication and visitor features such as gallery exploration and voting, with frontend and API deployed to the cloud.",
+        github: "https://github.com/flor-galarza/Bienal-UTN-Project",
         tech: [
-          { name: "React", icon: "logos:react" },
-          { name: "TailwindCSS", icon: "logos:tailwindcss-icon" },
-          { name: "Chart.js", icon: "simple-icons:chartdotjs" },
-        ],
-      },
-      {
-        id: 9,
-        title: "Crypto Wallet API",
-        description:
-          "Robust backend API for secure cryptocurrency operations and blockchain interactions.",
-        image: "https://img.heroui.chat/image/dashboard?w=600&h=400&u=9",
-        gallery: [
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=9",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=9-1",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=9-2",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=9-3",
-        ],
-        category: "Backend Services",
-        details:
-          "Secure Node.js API supporting Ethereum and Bitcoin transactions. Features transaction signing, wallet address creation, and real-time blockchain event monitoring using Web3.js. Enhanced with hardware security module (HSM) integration for secure key management.",
-        github: "https://github.com",
-        tech: [
+          { name: "SvelteKit", icon: "logos:svelte-icon" },
           { name: "Node.js", icon: "logos:nodejs-icon" },
-          { name: "Ethereum", icon: "logos:ethereum" },
-          { name: "Web3.js", icon: "simple-icons:web3dotjs" },
-          { name: "PostgreSQL", icon: "logos:postgresql" },
+          { name: "Express", icon: "simple-icons:express" },
+          { name: "MySQL", icon: "logos:mysql-icon" },
           { name: "JWT", icon: "simple-icons:jsonwebtokens" },
-        ],
-      },
-      {
-        id: 10,
-        title: "SaaS Subscription API",
-        description:
-          "Backend API managing SaaS subscriptions, billing, and user accounts.",
-        image: "https://img.heroui.chat/image/dashboard?w=600&h=400&u=10",
-        gallery: [
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=10",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=10-1",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=10-2",
-          "https://img.heroui.chat/image/dashboard?w=600&h=400&u=10-3",
-        ],
-        category: "Backend Services",
-        details:
-          "RESTful API supporting SaaS subscription workflows with Stripe integration, usage metering, tiered pricing, webhook handling, trial periods, and analytics. Optimized for high concurrency with Redis caching.",
-        github: "https://github.com",
-        tech: [
-          { name: "Node.js", icon: "logos:nodejs-icon" },
-          { name: "Stripe", icon: "logos:stripe" },
-          { name: "PostgreSQL", icon: "logos:postgresql" },
-          { name: "Redis", icon: "logos:redis" },
-          { name: "JWT", icon: "simple-icons:jsonwebtokens" },
+          { name: "Vercel", icon: "simple-icons:vercel" },
+          { name: "Render", icon: "simple-icons:render" },
         ],
       },
     ],
@@ -459,13 +274,13 @@ export const DATA = {
     location: {
       mapSrc:
         "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.017947223557!2d-122.41941508468191!3d37.774929779759245!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085809cbb69f3ef%3A0x4c80b42c33b6a77d!2sSan%20Francisco%2C%20CA!5e0!3m2!1sen!2sus!4v1715701234567!5m2!1sen!2sus",
-      address: "San Francisco, CA",
+      address: "Dresden, Germany",
     },
   },
   morphingTexts: {
-    about: ["Creative", "Passionate", "Developer"] as const,
-    projects: ["My Work", "Creations", "Experiments", "Innovations"] as const,
-    contact: ["Let's", "Build", "Together"] as const,
+    about: ["Systems", "Data", "Agile"],
+    projects: ["My Work", "Pipelines", "Apps", "Automation"],
+    contact: ["Let's", "Build", "Together"],
   },
   navigation: [
     { name: "Home", href: "/", icon: "lucide:home" },
@@ -474,27 +289,31 @@ export const DATA = {
     { name: "Contact", href: "/contact", icon: "lucide:send" },
   ],
   footer: {
-    name: "Sofiane Bahmed",
-    description: "Always interested in new projects and collaborations.",
+    name: "Florencia Galarza Maumary",
+    description:
+      "Information Systems Engineering student & DAAD KOSPIE fellow open to internships and collaborations.",
     contact: {
-      email: "hello@example.com",
-      phone: "+1 (555) 123-4567",
-      location: "San Francisco, CA",
+      email: "florencia.galarzamaumary@gmail.com",
+      phone: "+49 159 05488167",
+      location: "Dresden, Germany",
     },
     socialLinks: [
-      { platform: "X", url: "https://x.com", icon: "simple-icons:x" },
-      { platform: "GitHub", url: "https://github.com", icon: "mdi:github" },
+      {
+        platform: "GitHub",
+        url: "https://github.com/flor-galarza",
+        icon: "mdi:github",
+      },
       {
         platform: "LinkedIn",
-        url: "https://linkedin.com",
+        url: "https://linkedin.com/in/florencia-galarza-maumary-49925131a",
         icon: "mdi:linkedin",
       },
-      {
-        platform: "Dribbble",
-        url: "https://dribbble.com",
-        icon: "mdi:dribbble",
-      },
     ],
-    services: ["UI/UX Design", "Web Development", "Mobile Apps", "Consulting"],
+    services: [
+      "Data & Analytics",
+      "Project Coordination",
+      "Full-Stack & Mobile Apps",
+      "CI/CD Automation",
+    ],
   },
-} as const;
+};

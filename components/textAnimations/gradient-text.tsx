@@ -18,7 +18,7 @@ function GradientText({
   transition = { duration: 50, repeat: Infinity, ease: "linear" },
   ...props
 }: GradientTextProps) {
-  const baseStyle: React.CSSProperties = {
+  const baseStyle = {
     backgroundImage: gradient,
   };
 
