@@ -7,7 +7,6 @@ type Testimonial = {
   name: string;
   role: string;
   content: string;
-  avatar: string;
 };
 
 export const useTestimonials = (items: readonly Testimonial[]) => {

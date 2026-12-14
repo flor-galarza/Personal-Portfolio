@@ -147,6 +147,26 @@ export const TestimonialsSection = () => {
               </Button>
             )}
           </div>
+
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            {[
+              { label: "Letter 1", href: "/recommendations/letter-1.pdf" },
+              { label: "Letter 2", href: "/recommendations/letter-2.pdf" },
+            ].map(({ label, href }) => (
+              <Button
+                key={href}
+                as="a"
+                color="secondary"
+                endContent={<Icon icon="lucide:external-link" />}
+                href={href}
+                rel="noopener noreferrer"
+                target="_blank"
+                variant="flat"
+              >
+                {label}
+              </Button>
+            ))}
+          </div>
         </div>
       </div>
     </section>

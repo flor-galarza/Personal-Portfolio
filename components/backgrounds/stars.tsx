@@ -36,7 +36,7 @@ function StarLayer({
   count = 1000,
   size = 1,
   transition = { repeat: Infinity, duration: 50, ease: "linear" },
-  starColor = "#fff",
+  starColor = "#d8aeb7",
   className,
   ...props
 }: StarLayerProps) {
@@ -88,7 +88,7 @@ function StarsBackground({
   factor = 0.05,
   speed = 50,
   transition = { stiffness: 50, damping: 20 },
-  starColor = "#fff",
+  starColor = "#d8aeb7",
   pointerEvents = true,
   ...props
 }: StarsBackgroundProps) {
@@ -114,7 +114,7 @@ function StarsBackground({
   return (
     <div
       className={cn(
-        "relative size-full overflow-hidden bg-[radial-gradient(ellipse_at_bottom,_#262626_0%,_#000_100%)]",
+        "relative size-full overflow-hidden bg-background",
         className,
       )}
       data-slot="stars-background"

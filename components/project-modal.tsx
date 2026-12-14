@@ -61,14 +61,14 @@ export const ProjectModal = ({
   return (
     <Modal
       backdrop="blur"
-      className="border border-black/10 dark:border-white/10 bg-white/95 dark:bg-zinc-950/90 shadow-md rounded-xl overflow-hidden transition-colors"
+      className="border border-primary-300/20 bg-content1/95 shadow-md rounded-xl overflow-hidden transition-colors"
       isOpen={isOpen}
       scrollBehavior="inside"
       size="4xl"
       onClose={onClose}
     >
       <ModalContent>
-        <ModalHeader className="text-xl font-bold text-primary-700 dark:text-primary-300 border-b border-black/10 dark:border-white/15">
+        <ModalHeader className="text-xl font-bold text-primary-500 dark:text-primary-300 border-b border-primary-300/20">
           {project.title}
         </ModalHeader>
         <ScrollShadow hideScrollBar size={60}>
@@ -119,7 +119,7 @@ export const ProjectModal = ({
                 </div>
 
                 {/* Visor de imagen centrada con flechas flotantes y scroll al hacer zoom */}
-                <div className="relative w-full h-[58vh] md:h-[65vh] rounded-xl border border-black/10 dark:border-white/15 bg-black/5 dark:bg-white/5 overflow-auto">
+                <div className="relative w-full h-[58vh] md:h-[65vh] rounded-xl border border-primary-300/20 bg-content2/50 overflow-auto">
                   {hasMultiple && (
                     <>
                       <Button
@@ -177,7 +177,7 @@ export const ProjectModal = ({
                         className={`relative h-14 w-20 shrink-0 rounded-lg overflow-hidden border transition ${
                           idx === currentIndex
                             ? "border-primary-500 ring-2 ring-primary-500/40"
-                            : "border-black/10 dark:border-white/15 opacity-65 hover:opacity-100"
+                            : "border-primary-300/20 opacity-65 hover:opacity-100"
                         }`}
                         type="button"
                         onClick={() => {
@@ -187,7 +187,7 @@ export const ProjectModal = ({
                       >
                         <img
                           alt={`Thumbnail ${idx + 1}`}
-                          className="h-full w-full object-contain bg-black/5 dark:bg-white/5"
+                          className="h-full w-full object-contain bg-content2/50"
                           src={imgSrc}
                         />
                       </button>
@@ -257,10 +257,10 @@ export const ProjectModal = ({
           </div>
         )}
 
-        <ModalFooter className="flex flex-wrap gap-3 justify-end border-t border-black/10 dark:border-white/15">
+        <ModalFooter className="flex flex-wrap gap-3 justify-end border-t border-primary-300/20">
           <Button
             className="text-foreground-500"
-            color="danger"
+            color="primary"
             variant="light"
             onClick={onClose}
           >

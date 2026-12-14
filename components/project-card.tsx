@@ -13,8 +13,8 @@ export const ProjectCard = memo(function ProjectCard({
       isFooterBlurred
       isHoverable
       className="
-        border-none bg-white/90 dark:bg-black/70
-        shadow-md dark:shadow-cyan-900/40
+        border-none bg-content1/90
+        shadow-md dark:shadow-primary-900/20
         rounded-xl overflow-hidden h-full w-full
         transition-colors
       "
@@ -51,16 +51,16 @@ export const ProjectCard = memo(function ProjectCard({
         </div>
 
         <div className="p-6 flex flex-col flex-grow">
-          <h3 className="text-xl font-semibold mb-2 text-gray-900 dark:text-white">
+          <h3 className="text-xl font-semibold mb-2 text-foreground">
             {project.title}
           </h3>
-          <p className="text-gray-700 dark:text-gray-300 mb-4 flex-grow text-sm leading-relaxed">
+          <p className="text-foreground-600 mb-4 flex-grow text-sm leading-relaxed">
             {project.description}
           </p>
           <Button
             aria-label="View Details"
-            className="w-full md:w-auto border-cyan-400 text-cyan-300 hover:bg-cyan-400/10 transition-colors"
-            color="primary"
+            className="w-full md:w-auto border-secondary-300 text-secondary-500 hover:bg-secondary-100 dark:text-secondary-300 dark:hover:bg-secondary-100/20 transition-colors"
+            color="secondary"
             endContent={<Icon icon="lucide:arrow-right" />}
             variant="bordered"
             onClick={onViewDetails}

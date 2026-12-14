@@ -43,7 +43,7 @@ const ImageGallery = memo(({ images }: ImageGalleryProps) => {
           <motion.div
             key={img}
             className={`w-15 h-19 md:w-20 md:h-20 rounded-lg overflow-hidden cursor-pointer border-2 ${index === activeIndex
-              ? "border-blue-500"
+              ? "border-primary-500"
               : "border-transparent"
               }`}
             onClick={() => handleThumbnailClick(index)}

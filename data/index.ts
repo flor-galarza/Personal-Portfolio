@@ -49,7 +49,6 @@ export const DATA = {
         role: "Professor at UTN-FRRe & Software Development Lead at Desarrollos NEA",
         content:
           "In Software Development and as mentor during the Huawei ICT Competition—where Florencia achieved 1st place in Latin America and 2nd place globally in China in Computing—she stood out for her analytical ability, teamwork, resilience, and dedication under high-demand scenarios.",
-        avatar: "https://img.heroui.chat/image/avatar?w=100&h=100&u=1",
       },
       {
         id: 2,
@@ -57,7 +56,6 @@ export const DATA = {
         role: "Universidad Tecnológica Nacional (UTN-FRRe)",
         content:
           "Throughout her work as a research fellow at CInApTIC on agile software processes and in academic and high-level competitions such as the Huawei ICT Competition, Florencia demonstrated strong commitment, initiative, leadership, and an analytical mindset.",
-        avatar: "https://img.heroui.chat/image/avatar?w=100&h=100&u=2",
       },
     ],
   },

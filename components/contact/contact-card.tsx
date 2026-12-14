@@ -11,7 +11,7 @@ export const ContactCard = ({ heading, children }: ContactCardProps) => (
     viewport={{ once: true }}
     whileInView={{ opacity: 1, y: 0 }}
   >
-    <Card className="border-none shadow-xl bg-white/90 dark:bg-black/60">
+    <Card className="border-none shadow-xl bg-content1/90">
       <CardBody className="p-8">
         <div className="text-center mb-8">
           <h1 className="text-foreground-600">{heading}</h1>
