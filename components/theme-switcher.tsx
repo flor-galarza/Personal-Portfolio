@@ -5,8 +5,11 @@ import { Icon } from "@iconify/react";
 import { useTheme } from "@heroui/use-theme";
 import { motion } from "framer-motion";
 
+import { useLocale } from "@/hooks/use-locale";
+
 export const ThemeSwitcher = () => {
   const { theme, setTheme } = useTheme();
+  const locale = useLocale();
   const isDark = theme === "dark";
 
   return (
@@ -17,7 +20,7 @@ export const ThemeSwitcher = () => {
     >
       <Button
         isIconOnly
-        aria-label="Toggle theme"
+        aria-label={locale === "de" ? "Darstellung umschalten" : "Toggle theme"}
         className="text-foreground"
         variant="light"
         onPress={() => setTheme(isDark ? "light" : "dark")}

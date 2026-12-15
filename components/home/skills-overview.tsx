@@ -5,7 +5,7 @@ import { Card, CardBody, Progress } from "@heroui/react";
 import { Icon } from "@iconify/react";
 
 import { GradientText } from "@/components/textAnimations/gradient-text";
-import { DATA } from "@/data";
+import { useLocalizedData } from "@/hooks/use-locale";
 
 type ProgressColor =
   | "primary"
@@ -55,11 +55,12 @@ const resolveColor = (color?: string) => {
   if (color && color in colorStyleMap) {
     return colorStyleMap[color as ProgressColor];
   }
+
   return colorStyleMap.primary;
 };
 
 export const SkillsOverviewSection = () => {
-  const { sectionTitle, sectionDescription, overview } = DATA.skills;
+  const { sectionTitle, sectionDescription, overview } = useLocalizedData().skills;
 
   return (
     <section className="py-20 bg-gradient-to-b from-background to-content2">

@@ -11,8 +11,8 @@ import { ContactFormData, ContactPageState } from "@/components/contact/types";
 import { PageHeader } from "@/components/page-header";
 import { ContactCard } from "@/components/contact/contact-card";
 import { ContactForm } from "@/components/contact/contact-form";
-import { ContactMap } from "@/components/contact/contact-map";
-import { DATA } from "@/data";
+import { getUiText } from "@/data/locales";
+import { useLocale, useLocalizedData } from "@/hooks/use-locale";
 
 const EMAIL_CONFIG = {
   serviceId: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
@@ -21,6 +21,9 @@ const EMAIL_CONFIG = {
 };
 
 const ContactPage: React.FC = () => {
+  const locale = useLocale();
+  const data = useLocalizedData();
+  const text = getUiText(locale);
   const [state, setState] = useState<ContactPageState>({
     isSubmitting: false,
     isSuccess: false,
@@ -37,14 +40,17 @@ const ContactPage: React.FC = () => {
 
       if (missingVars.length > 0) {
         console.error("Email configuration is incomplete:", missingVars);
+
         addToast({
-          title: "Failed to Send Message",
-          description: "Email configuration is incomplete. Please check environment variables.",
+          title: text.sendFailure,
+          description: text.emailConfigurationError,
           color: "danger",
         });
         setState((prev) => ({ ...prev, isSubmitting: false }));
+
         return;
       }
+
 
       try {
         const templateParams = {
@@ -63,20 +69,19 @@ const ContactPage: React.FC = () => {
 
         setState((prev) => ({ ...prev, isSuccess: true }));
         addToast({
-          title: "Message Sent Successfully",
-          description:
-            "Thank you for your message! I'll get back to you soon.",
+          title: text.sendSuccess,
+          description: text.sendSuccessDescription,
           color: "success",
         });
       } catch (error) {
         const errorMessage =
           error instanceof Error
             ? error.message
-            : "Failed to send message. Please try again later.";
+            : text.sendErrorFallback;
 
         setState((prev) => ({ ...prev, error: errorMessage }));
         addToast({
-          title: "Failed to Send Message",
+          title: text.sendFailure,
           description: errorMessage,
           color: "danger",
         });
@@ -84,7 +89,7 @@ const ContactPage: React.FC = () => {
         setState((prev) => ({ ...prev, isSubmitting: false }));
       }
     },
-    [],
+    [text],
   );
 
   const handleReset = useCallback(() => {
@@ -97,10 +102,9 @@ const ContactPage: React.FC = () => {
 
   return (
     <section className="py-20">
-      <PageHeader texts={DATA.morphingTexts.contact} />
+      <PageHeader texts={data.morphingTexts.contact} />
       <div className="container mx-auto px-4">
-        <ContactCard heading={DATA.contact.heading}>
-          <ContactMap src={DATA.contact.location.mapSrc} />
+        <ContactCard heading={data.contact.heading}>
           <ContactForm
             isSubmitting={state.isSubmitting}
             isSuccess={state.isSuccess}

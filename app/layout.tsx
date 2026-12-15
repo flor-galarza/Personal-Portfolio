@@ -10,6 +10,7 @@ import { Navigation } from "@/components/navbar";
 import { PageWrapper } from "@/components/page-wrapper";
 import { Providers } from "@/app/providers";
 import { StarsBackground } from "@/components/backgrounds/stars";
+import { LocaleDocument } from "@/components/locale-document";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -80,6 +81,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
             defaultTheme: "dark",
           }}
         >
+          <LocaleDocument />
           <StarsBackground>{content}</StarsBackground>
         </Providers>
       </body>

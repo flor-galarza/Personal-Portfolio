@@ -1,35 +1,43 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 
 import { PageHeader } from "@/components/page-header";
 import { ProjectsTabs } from "@/components/projects/projects-tabs";
 import { ProjectsGrid } from "@/components/projects/projects-grid";
-import { DATA } from "@/data";
+import { useLocale, useLocalizedData } from "@/hooks/use-locale";
+import { getUiText } from "@/data/locales";
 
 const ProjectsPage = () => {
-  const allProjects = DATA.projects.work;
+  const locale = useLocale();
+  const data = useLocalizedData();
+  const allLabel = getUiText(locale).allCategories;
+  const allProjects = data.projects.work;
 
   const categories = useMemo(
-    () => ["All", ...new Set(allProjects.map((project) => project.category))],
-    [allProjects],
+    () => [allLabel, ...new Set(allProjects.map((project) => project.category))],
+    [allProjects, allLabel],
   );
 
-  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [selectedCategory, setSelectedCategory] = useState<string>(allLabel);
+
+  useEffect(() => {
+    setSelectedCategory(allLabel);
+  }, [allLabel]);
 
   const filteredProjects = useMemo(
     () =>
-      selectedCategory === "All"
+      selectedCategory === allLabel
         ? allProjects
         : allProjects.filter(
             (project) => project.category === selectedCategory,
           ),
-    [selectedCategory, allProjects],
+    [selectedCategory, allProjects, allLabel],
   );
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-12">
-      <PageHeader texts={DATA.morphingTexts.projects} />
+      <PageHeader texts={data.morphingTexts.projects} />
 
       <ProjectsTabs
         categories={categories}

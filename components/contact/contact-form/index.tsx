@@ -8,6 +8,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ContactFormProps } from "@/components/contact/types";
 import { useContactForm } from "@/hooks/use-contact-form";
 import { SuccessMessage } from "@/components/contact/contact-form/success-message";
+import { getUiText } from "@/data/locales";
+import { useLocale } from "@/hooks/use-locale";
 
 export const ContactForm: React.FC<ContactFormProps> = ({
   onSubmit,
@@ -15,6 +17,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
   isSuccess,
   onReset,
 }) => {
+  const text = getUiText(useLocale());
   const {
     formData,
     errors,
@@ -22,7 +25,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     handleInputChange,
     resetForm,
     validateField,
-  } = useContactForm();
+  } = useContactForm(useLocale());
 
   const handleFormSubmit = useCallback(
     async (e: React.FormEvent) => {
@@ -68,9 +71,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             isRequired
             errorMessage={errors.name}
             isInvalid={!!errors.name}
-            label="Name"
+            label={text.name}
             name="name"
-            placeholder="Your full name"
+            placeholder={text.yourFullName}
             startContent={<Icon icon="lucide:user" />}
             value={formData.name}
             variant="bordered"
@@ -82,7 +85,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             isRequired
             errorMessage={errors.email}
             isInvalid={!!errors.email}
-            label="Email"
+            label={text.email}
             name="email"
             placeholder="your.email@example.com"
             startContent={<Icon icon="lucide:mail" />}
@@ -98,9 +101,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           isRequired
           errorMessage={errors.subject}
           isInvalid={!!errors.subject}
-          label="Subject"
+          label={text.subject}
           name="subject"
-          placeholder="Project type or inquiry topic"
+          placeholder={text.inquiryTopic}
           startContent={<Icon icon="lucide:briefcase" />}
           value={formData.subject}
           variant="bordered"
@@ -112,11 +115,11 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           isRequired
           errorMessage={errors.message}
           isInvalid={!!errors.message}
-          label="Message"
+          label={text.message}
           maxRows={8}
           minRows={4}
           name="message"
-          placeholder="Tell me about your project, timeline, and any specific requirements..."
+          placeholder={text.messagePlaceholder}
           value={formData.message}
           variant="bordered"
           onBlur={() => handleInputBlur("message", formData.message)}
@@ -125,7 +128,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
 
         <div className="flex flex-col gap-4">
           <Button
-            aria-label="Sending"
+            aria-label={text.sending}
             className="w-full h-14 text-base font-medium"
             color="primary"
             isDisabled={!isValid || isSubmitting}
@@ -138,11 +141,11 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             }
             type="submit"
           >
-            {isSubmitting ? "Sending..." : "Send Message"}
+            {isSubmitting ? text.sending : text.sendMessage}
           </Button>
 
           <Button
-            aria-label="Reset Form"
+            aria-label={text.resetForm}
             className="w-full h-14 text-base"
             color="default"
             isDisabled={isSubmitting}
@@ -156,7 +159,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             variant="bordered"
             onPress={resetForm}
           >
-            Reset Form
+            {text.resetForm}
           </Button>
         </div>
       </motion.form>

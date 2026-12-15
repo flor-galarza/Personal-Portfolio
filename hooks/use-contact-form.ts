@@ -1,5 +1,7 @@
 "use client";
 
+import type { Locale } from "@/data/locales";
+
 import { useState, useCallback, useMemo } from "react";
 
 import {
@@ -16,7 +18,7 @@ const initialFormData: ContactFormData = {
   message: "",
 };
 
-export const useContactForm = (): UseContactFormReturn => {
+export const useContactForm = (locale: Locale = "en"): UseContactFormReturn => {
   const [formData, setFormData] = useState<ContactFormData>(initialFormData);
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [touchedFields, setTouchedFields] = useState<
@@ -29,7 +31,7 @@ export const useContactForm = (): UseContactFormReturn => {
 
       // Real-time validation for touched fields
       if (touchedFields.has(field)) {
-        const fieldError = validateField(field, value);
+        const fieldError = validateField(field, value, locale);
 
         setErrors((prev) => ({
           ...prev,
@@ -37,13 +39,13 @@ export const useContactForm = (): UseContactFormReturn => {
         }));
       }
     },
-    [touchedFields],
+    [touchedFields, locale],
   );
 
   const validateFieldAndMarkTouched = useCallback(
     (field: keyof ContactFormData, value: string) => {
       setTouchedFields((prev) => new Set(prev).add(field));
-      const fieldError = validateField(field, value);
+      const fieldError = validateField(field, value, locale);
 
       setErrors((prev) => ({
         ...prev,
@@ -52,7 +54,7 @@ export const useContactForm = (): UseContactFormReturn => {
 
       return fieldError;
     },
-    [],
+    [locale],
   );
 
   const handleSubmit = useCallback(
@@ -60,7 +62,7 @@ export const useContactForm = (): UseContactFormReturn => {
       onSubmit: (data: ContactFormData) => Promise<void>,
     ): Promise<void> => {
       // Validate entire form
-      const formErrors = validateForm(formData);
+      const formErrors = validateForm(formData, locale);
 
       setErrors(formErrors);
 
@@ -73,7 +75,7 @@ export const useContactForm = (): UseContactFormReturn => {
         await onSubmit(formData);
       }
     },
-    [formData],
+    [formData, locale],
   );
 
   const resetForm = useCallback(() => {
@@ -83,10 +85,10 @@ export const useContactForm = (): UseContactFormReturn => {
   }, []);
 
   const isValid = useMemo(() => {
-    const formErrors = validateForm(formData);
+    const formErrors = validateForm(formData, locale);
 
     return !hasErrors(formErrors);
-  }, [formData]);
+  }, [formData, locale]);
 
   return {
     formData,

@@ -9,10 +9,12 @@ import { GradientText } from "@/components/textAnimations/gradient-text";
 import { TestimonialCard } from "@/components/home/testimonials/testimonial-card";
 import { variants, dotVariants } from "@/components/home/testimonials/variants";
 import { useTestimonials } from "@/hooks/use-testimonials";
-import { DATA } from "@/data";
+import { useLocale, useLocalizedData } from "@/hooks/use-locale";
+import { getUiText } from "@/data/locales";
 
 export const TestimonialsSection = () => {
-  const { sectionTitle, sectionDescription, items } = DATA.testimonials;
+  const { sectionTitle, sectionDescription, items } = useLocalizedData().testimonials;
+  const text = getUiText(useLocale());
   const {
     currentIndex,
     direction,
@@ -51,7 +53,7 @@ export const TestimonialsSection = () => {
             <>
               <Button
                 isIconOnly
-                aria-label="Previous testimonial"
+                aria-label={text.previousTestimonial}
                 className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 z-10"
                 radius="full"
                 variant="flat"
@@ -64,7 +66,7 @@ export const TestimonialsSection = () => {
               </Button>
               <Button
                 isIconOnly
-                aria-label="Next testimonial"
+                aria-label={text.nextTestimonial}
                 className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 z-10"
                 radius="full"
                 variant="flat"
@@ -102,7 +104,7 @@ export const TestimonialsSection = () => {
             {isMobile && (
               <Button
                 isIconOnly
-                aria-label="Previous testimonial"
+                aria-label={text.previousTestimonial}
                 radius="full"
                 size="sm"
                 variant="flat"
@@ -134,7 +136,7 @@ export const TestimonialsSection = () => {
             {isMobile && (
               <Button
                 isIconOnly
-                aria-label="Next testimonial"
+                aria-label={text.nextTestimonial}
                 radius="full"
                 size="sm"
                 variant="flat"
@@ -150,8 +152,8 @@ export const TestimonialsSection = () => {
 
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             {[
-              { label: "Letter 1", href: "/recommendations/letter-1.pdf" },
-              { label: "Letter 2", href: "/recommendations/letter-2.pdf" },
+              { label: `${text.letter} 1`, href: "/recommendations/letter-1.pdf" },
+              { label: `${text.letter} 2`, href: "/recommendations/letter-2.pdf" },
             ].map(({ label, href }) => (
               <Button
                 key={href}

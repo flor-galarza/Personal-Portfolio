@@ -16,13 +16,20 @@ import { Icon } from "@iconify/react";
 import { motion } from "framer-motion";
 
 import { ThemeSwitcher } from "@/components/theme-switcher";
-import { DATA } from "@/data";
+import { getData } from "@/data/locales";
+import { useLocale } from "@/hooks/use-locale";
 
 export const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
-
-  const menuItems = DATA.navigation;
+  const locale = useLocale();
+  const menuItems = getData(locale).navigation;
+  const languageHref =
+    locale === "de"
+      ? pathname.replace(/^\/de(?=\/|$)/, "") || "/"
+      : pathname === "/"
+        ? "/de"
+        : `/de${pathname}`;
 
   return (
     <Navbar
@@ -41,7 +48,7 @@ export const Navigation = () => {
           >
             <Link
               className="font-bold text-inherit text-xl bg-gradient-to-r from-primary-500 to-secondary-500 bg-clip-text text-transparent"
-              href="/"
+              href={locale === "de" ? "/de" : "/"}
               onClick={() => setIsMenuOpen(false)}
             >
               Portfolio
@@ -76,9 +83,26 @@ export const Navigation = () => {
         <NavbarItem>
           <ThemeSwitcher />
         </NavbarItem>
+        <NavbarItem className="hidden sm:flex">
+          <Link
+            aria-label={locale === "de" ? "Switch to English" : "Auf Deutsch wechseln"}
+            className="font-semibold text-primary-500"
+            href={languageHref}
+          >
+            {locale === "de" ? "EN" : "DE"}
+          </Link>
+        </NavbarItem>
 
         <NavbarMenuToggle
-          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          aria-label={
+          locale === "de"
+            ? isMenuOpen
+              ? "Menü schließen"
+              : "Menü öffnen"
+            : isMenuOpen
+              ? "Close menu"
+              : "Open menu"
+          }
           className="sm:hidden"
         />
       </NavbarContent>
@@ -104,6 +128,16 @@ export const Navigation = () => {
               </motion.div>
             </NavbarMenuItem>
           ))}
+          <NavbarMenuItem>
+            <Link
+              className="w-full flex items-center gap-3 py-3 px-4 rounded-medium hover:bg-content1 transition-colors"
+              href={languageHref}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              <Icon className="w-5 h-5 text-primary-500" icon="lucide:languages" />
+              {locale === "de" ? "English" : "Deutsch"}
+            </Link>
+          </NavbarMenuItem>
         </div>
       </NavbarMenu>
     </Navbar>

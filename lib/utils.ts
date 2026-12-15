@@ -1,3 +1,5 @@
+import type { Locale } from "@/data/locales";
+
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -22,11 +24,14 @@ export const validateEmail = (email: string): boolean => {
 export const validateRequired = (
   value: string,
   fieldName: string,
+  locale: Locale = "en",
 ): string | undefined => {
   const trimmedValue = value.trim();
 
   if (!trimmedValue) {
-    return `${fieldName} is required`;
+    return locale === "de"
+      ? `${fieldName} ist ein Pflichtfeld`
+      : `${fieldName} is required`;
   }
 
   return undefined;
@@ -36,11 +41,14 @@ export const validateMinLength = (
   value: string,
   minLength: number,
   fieldName: string,
+  locale: Locale = "en",
 ): string | undefined => {
   const trimmedValue = value.trim();
 
   if (trimmedValue.length < minLength) {
-    return `${fieldName} must be at least ${minLength} characters long`;
+    return locale === "de"
+      ? `${fieldName} muss mindestens ${minLength} Zeichen lang sein`
+      : `${fieldName} must be at least ${minLength} characters long`;
   }
 
   return undefined;
@@ -49,32 +57,41 @@ export const validateMinLength = (
 export const validateField = (
   field: keyof ContactFormData,
   value: string,
+  locale: Locale = "en",
 ): string | undefined => {
+  const fieldNames =
+    locale === "de"
+      ? { name: "Name", email: "E-Mail", subject: "Betreff", message: "Nachricht" }
+      : { name: "Name", email: "Email", subject: "Subject", message: "Message" };
+
   switch (field) {
     case "name":
       return (
-        validateRequired(value, "Name") || validateMinLength(value, 2, "Name")
+        validateRequired(value, fieldNames.name, locale) ||
+        validateMinLength(value, 2, fieldNames.name, locale)
       );
 
     case "email":
-      const requiredError = validateRequired(value, "Email");
+      const requiredError = validateRequired(value, fieldNames.email, locale);
 
       if (requiredError) return requiredError;
 
       return validateEmail(value)
         ? undefined
-        : "Please enter a valid email address";
+        : locale === "de"
+          ? "Bitte geben Sie eine gültige E-Mail-Adresse ein"
+          : "Please enter a valid email address";
 
     case "subject":
       return (
-        validateRequired(value, "Subject") ||
-        validateMinLength(value, 3, "Subject")
+        validateRequired(value, fieldNames.subject, locale) ||
+        validateMinLength(value, 3, fieldNames.subject, locale)
       );
 
     case "message":
       return (
-        validateRequired(value, "Message") ||
-        validateMinLength(value, 10, "Message")
+        validateRequired(value, fieldNames.message, locale) ||
+        validateMinLength(value, 10, fieldNames.message, locale)
       );
 
     default:
@@ -82,11 +99,14 @@ export const validateField = (
   }
 };
 
-export const validateForm = (formData: ContactFormData): ContactFormErrors => {
+export const validateForm = (
+  formData: ContactFormData,
+  locale: Locale = "en",
+): ContactFormErrors => {
   const errors: ContactFormErrors = {};
 
   (Object.keys(formData) as Array<keyof ContactFormData>).forEach((field) => {
-    const error = validateField(field, formData[field]);
+    const error = validateField(field, formData[field], locale);
 
     if (error) {
       errors[field] = error;

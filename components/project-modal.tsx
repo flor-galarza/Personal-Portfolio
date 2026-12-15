@@ -16,12 +16,15 @@ import {
 import { Icon } from "@iconify/react";
 
 import { ProjectModalProps } from "@/components/projects/types";
+import { useLocale } from "@/hooks/use-locale";
+import { getUiText } from "@/data/locales";
 
 export const ProjectModal = ({
   isOpen,
   onClose,
   project,
 }: ProjectModalProps) => {
+  const text = getUiText(useLocale());
   const [currentIndex, setCurrentIndex] = useState(0);
   const [zoom, setZoom] = useState(1);
 
@@ -78,13 +81,13 @@ export const ProjectModal = ({
                 {/* Controles de zoom y contador */}
                 <div className="flex items-center justify-between gap-2 px-1">
                   <span className="text-xs font-medium text-foreground-500">
-                    Image {currentIndex + 1} of {images.length}
+                    {text.imageOf(currentIndex + 1, images.length)}
                   </span>
 
                   <div className="flex items-center gap-1.5">
                     <Button
                       isIconOnly
-                      aria-label="Zoom out"
+                      aria-label={text.zoomOut}
                       isDisabled={zoom <= 1}
                       size="sm"
                       variant="flat"
@@ -97,7 +100,7 @@ export const ProjectModal = ({
                     </span>
                     <Button
                       isIconOnly
-                      aria-label="Zoom in"
+                      aria-label={text.zoomIn}
                       isDisabled={zoom >= 3}
                       size="sm"
                       variant="flat"
@@ -107,12 +110,12 @@ export const ProjectModal = ({
                     </Button>
                     {zoom > 1 && (
                       <Button
-                        aria-label="Reset zoom"
+                        aria-label={text.reset}
                         size="sm"
                         variant="light"
                         onPress={handleResetZoom}
                       >
-                        Reset
+                        {text.reset}
                       </Button>
                     )}
                   </div>
@@ -124,7 +127,7 @@ export const ProjectModal = ({
                     <>
                       <Button
                         isIconOnly
-                        aria-label="Previous image"
+                        aria-label={text.previousImage}
                         className="absolute left-3 top-1/2 -translate-y-1/2 z-20 bg-background/85 backdrop-blur-sm shadow-sm"
                         radius="full"
                         size="sm"
@@ -139,7 +142,7 @@ export const ProjectModal = ({
 
                       <Button
                         isIconOnly
-                        aria-label="Next image"
+                        aria-label={text.nextImage}
                         className="absolute right-3 top-1/2 -translate-y-1/2 z-20 bg-background/85 backdrop-blur-sm shadow-sm"
                         radius="full"
                         size="sm"
@@ -158,11 +161,11 @@ export const ProjectModal = ({
                     <img
                       alt={`${project.title} preview ${currentIndex + 1}`}
                       className="max-w-full max-h-[54vh] md:max-h-[60vh] object-contain transition-transform duration-200 select-none"
+                      src={images[currentIndex]}
                       style={{
                         transform: `scale(${zoom})`,
                         transformOrigin: "center center",
                       }}
-                      src={images[currentIndex]}
                     />
                   </div>
                 </div>
@@ -173,7 +176,7 @@ export const ProjectModal = ({
                     {images.map((imgSrc, idx) => (
                       <button
                         key={`${imgSrc}-${idx}`}
-                        aria-label={`View image ${idx + 1}`}
+                        aria-label={text.viewImage(idx + 1)}
                         className={`relative h-14 w-20 shrink-0 rounded-lg overflow-hidden border transition ${
                           idx === currentIndex
                             ? "border-primary-500 ring-2 ring-primary-500/40"
@@ -186,7 +189,7 @@ export const ProjectModal = ({
                         }}
                       >
                         <img
-                          alt={`Thumbnail ${idx + 1}`}
+                          alt={text.thumbnail(idx + 1)}
                           className="h-full w-full object-contain bg-content2/50"
                           src={imgSrc}
                         />
@@ -208,7 +211,7 @@ export const ProjectModal = ({
             {project.tech && (
               <div className="mb-6">
                 <h4 className="font-semibold mb-4 text-foreground">
-                  Technologies Used:
+                  {text.technologiesUsed}
                 </h4>
                 <AvatarGroup>
                   {project.tech.map(({ name, icon }) => (
@@ -234,7 +237,7 @@ export const ProjectModal = ({
           <div className="flex justify-end mb-4 px-6 gap-3">
             {project.github && (
               <a
-                aria-label="View on GitHub"
+                aria-label={text.viewOnGithub}
                 className="text-foreground-500 hover:text-foreground transition"
                 href={project.github}
                 rel="noopener noreferrer"
@@ -245,7 +248,7 @@ export const ProjectModal = ({
             )}
             {project.live && (
               <a
-                aria-label="View Live Project"
+                aria-label={text.viewLiveProject}
                 className="text-foreground-500 hover:text-foreground transition"
                 href={project.live}
                 rel="noopener noreferrer"
@@ -264,7 +267,7 @@ export const ProjectModal = ({
             variant="light"
             onClick={onClose}
           >
-            Close
+            {text.close}
           </Button>
         </ModalFooter>
       </ModalContent>

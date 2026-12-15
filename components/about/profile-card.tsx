@@ -6,6 +6,7 @@ import { Card, CardFooter, Image } from "@heroui/react";
 import { HighlightText } from "@/components/textAnimations/highlight-text";
 import { SplittingText } from "@/components/textAnimations/splitting-text";
 import { ProfileCardProps } from "@/components/about/types";
+import { useLocale } from "@/hooks/use-locale";
 
 export const ProfileCard = memo(function ProfileCard({
   image,
@@ -13,6 +14,8 @@ export const ProfileCard = memo(function ProfileCard({
   title,
   description,
 }: ProfileCardProps) {
+  const locale = useLocale();
+
   return (
     <Card className="w-full max-w-6xl mx-auto p-0 md:p-0 mb-12 rounded-2xl shadow-md overflow-hidden bg-content1/90">
       <div className="flex flex-col mdplus:flex-row items-center md:items-start gap-8">
@@ -20,7 +23,7 @@ export const ProfileCard = memo(function ProfileCard({
         <div className="w-full md:w-[300px] relative h-[300px]">
           <Card isFooterBlurred className="w-full h-full">
             <Image
-              alt="Profile background"
+              alt={locale === "de" ? "Profilbild" : "Profile image"}
               className="z-0 object-cover"
               src={image}
             />

@@ -7,11 +7,10 @@ import { ProjectCard } from "@/components/project-card";
 import { ProjectModal } from "@/components/project-modal";
 import { GradientText } from "@/components/textAnimations/gradient-text";
 import { Project } from "@/components/projects/types";
-import { DATA } from "@/data";
+import { useLocalizedData } from "@/hooks/use-locale";
 
 export const WorkSection = () => {
-  const { work } = DATA.projects;
-  const { sectionTitle, sectionDescription } = DATA.projects;
+  const { work, sectionTitle, sectionDescription } = useLocalizedData().projects;
 
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 

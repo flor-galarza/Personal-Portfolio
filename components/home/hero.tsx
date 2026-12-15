@@ -7,19 +7,24 @@ import { Button, Link } from "@heroui/react";
 import { Icon } from "@iconify/react";
 
 import { Hole } from "@/components/backgrounds/hole/hole";
-import { DATA } from "@/data";
+import { getData, getUiText } from "@/data/locales";
+import { useLocale } from "@/hooks/use-locale";
 
 export const HeroSection = ({
   showBackground = true,
-  name = DATA.home.hero.name,
-  title = DATA.home.hero.title,
-  subtitle = DATA.home.hero.subtitle,
+  name,
+  title,
+  subtitle,
 }: {
   showBackground?: boolean;
   name?: string;
   title?: string;
   subtitle?: string;
 }) => {
+  const locale = useLocale();
+  const hero = getData(locale).home.hero;
+  const text = getUiText(locale);
+
   const scrollToWork = (_e: PressEvent) => {
     const workSection = document.getElementById("work-section");
 
@@ -46,10 +51,10 @@ export const HeroSection = ({
             transition={{ delay: 0.2, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
             <span className="text-lg md:text-2xl font-medium tracking-normal">
-              Hi, I&apos;m
+              {text.greeting}
             </span>
             <span className="text-4xl md:text-6xl font-bold leading-tight">
-              {name || "Florencia Galarza Maumary"}
+              {name || hero.name}
             </span>
           </motion.h1>
 
@@ -59,7 +64,7 @@ export const HeroSection = ({
             initial={{ opacity: 0, y: 20 }}
             transition={{ delay: 0.4, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
-            {title}: {subtitle}
+            {title || hero.title}: {subtitle || hero.subtitle}
           </motion.p>
 
           <motion.div
@@ -70,24 +75,41 @@ export const HeroSection = ({
           >
             <Link
               download
-              aria-label="Download CV in PDF format"
+              aria-label={text.downloadCv}
               className="w-full sm:w-auto"
               href="/CV_EN.pdf"
             >
               <Button
                 fullWidth
-                aria-label="Downoald CV"
+                aria-label={text.downloadCv}
                 color="primary"
                 endContent={<Icon icon="lucide:download" />}
                 size="lg"
                 variant="shadow"
               >
-                Download CV
+                {text.downloadCv}
+              </Button>
+            </Link>
+            <Link
+              download
+              aria-label="Download German CV in PDF format"
+              className="w-full sm:w-auto"
+              href="/CV_DE.pdf"
+            >
+              <Button
+                fullWidth
+                className="w-full sm:w-auto"
+                color="secondary"
+                endContent={<Icon icon="lucide:download" />}
+                size="lg"
+                variant="bordered"
+              >
+                {text.germanCv}
               </Button>
             </Link>
             <Button
               fullWidth
-              aria-label="View Work"
+              aria-label={text.viewWork}
               className="w-full sm:w-auto"
               color="primary"
               endContent={<Icon icon="lucide:arrow-down" />}
@@ -95,7 +117,7 @@ export const HeroSection = ({
               variant="bordered"
               onPress={scrollToWork}
             >
-              View Work
+              {text.viewWork}
             </Button>
           </motion.div>
         </motion.div>

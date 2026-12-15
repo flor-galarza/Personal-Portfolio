@@ -1,13 +1,19 @@
+"use client";
+
 import { memo } from "react";
 import { Card, CardBody, CardFooter, Button, Image } from "@heroui/react";
 import { Icon } from "@iconify/react";
 
 import { ProjectCardProps } from "@/components/projects/types";
+import { useLocale } from "@/hooks/use-locale";
+import { getUiText } from "@/data/locales";
 
 export const ProjectCard = memo(function ProjectCard({
   project,
   onViewDetails,
 }: ProjectCardProps) {
+  const text = getUiText(useLocale());
+
   return (
     <Card
       isFooterBlurred
@@ -58,14 +64,14 @@ export const ProjectCard = memo(function ProjectCard({
             {project.description}
           </p>
           <Button
-            aria-label="View Details"
+            aria-label={text.viewDetails}
             className="w-full md:w-auto border-secondary-300 text-secondary-500 hover:bg-secondary-100 dark:text-secondary-300 dark:hover:bg-secondary-100/20 transition-colors"
             color="secondary"
             endContent={<Icon icon="lucide:arrow-right" />}
             variant="bordered"
             onClick={onViewDetails}
           >
-            View Details
+            {text.viewDetails}
           </Button>
         </div>
       </CardBody>
