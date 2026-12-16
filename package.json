@@ -33,7 +33,6 @@
     "@eslint/eslintrc": "3.3.1",
     "@eslint/js": "9.25.1",
     "@next/eslint-plugin-next": "15.3.1",
-    "@next/swc-win32-x64-msvc": "^15.5.31",
     "@react-types/shared": "3.30.0",
     "@types/node": "22.15.3",
     "@types/react": "18.3.3",
