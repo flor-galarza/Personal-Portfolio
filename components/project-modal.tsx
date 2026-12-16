@@ -9,7 +9,6 @@ import {
   ModalFooter,
   Button,
   Avatar,
-  AvatarGroup,
   Tooltip,
   ScrollShadow,
 } from "@heroui/react";
@@ -213,21 +212,21 @@ export const ProjectModal = ({
                 <h4 className="font-semibold mb-4 text-foreground">
                   {text.technologiesUsed}
                 </h4>
-                <AvatarGroup>
+                <div className="flex flex-wrap gap-3">
                   {project.tech.map(({ name, icon }) => (
-                    <Tooltip key={name} content={name} showArrow={true}>
+                    <Tooltip key={name} showArrow content={name}>
                       <Avatar
-                        key={name}
                         showFallback
+                        aria-label={name}
                         classNames={{
-                          base: "bg-transparent",
-                          icon: "text-foreground dark:text-foreground-dark",
+                          base: "bg-primary-500/10 ring-1 ring-primary-500/20",
+                          icon: "text-primary-500",
                         }}
-                        icon={<Icon icon={icon} width={25} />}
+                        icon={<Icon icon={icon} width={22} />}
                       />
                     </Tooltip>
                   ))}
-                </AvatarGroup>
+                </div>
               </div>
             )}
           </ModalBody>

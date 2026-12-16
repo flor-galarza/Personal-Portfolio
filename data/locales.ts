@@ -7,20 +7,49 @@ const DATA_DE: typeof DATA = {
   home: {
     hero: {
       name: DATA.home.hero.name,
-      title: "Data Scientist & Full-Stack-Entwicklerin",
+      title: "Data Science & Machine Learning",
       subtitle:
-        "Ich verwandle Daten in umsetzbare Erkenntnisse und entwickle skalierbare Webanwendungen.",
+        "Mich begeistert, wie sorgfältige Datenanalysen komplexe Informationen in klare Erkenntnisse verwandeln und Unternehmen dabei helfen, fundiertere Entscheidungen zu treffen.",
     },
   },
   skills: {
-    sectionTitle: "Kompetenzen & Fachkenntnisse",
+    eyebrow: "SCHWERPUNKTE & ERFAHRUNG",
+    sectionTitle: "Daten in bessere Entscheidungen verwandeln",
     sectionDescription:
-      "Schwerpunkte in Projektkoordination, Daten & Analytics, CI/CD-Automatisierung sowie Full-Stack- und Mobile-Entwicklung für strukturierte, wirkungsvolle Lösungen.",
-    overview: [
-      { ...DATA.skills.overview[0], name: "Daten & Analytics" },
-      { ...DATA.skills.overview[1], name: "Projektmanagement & Agile Methoden" },
-      { ...DATA.skills.overview[2], name: "Full-Stack- & Mobile-Entwicklung" },
-      { ...DATA.skills.overview[3], name: "CI/CD & Automatisierung" },
+      "Ich baue meine praktische Erfahrung in Datenanalyse und Machine Learning durch Forschung, Versicherungsanalysen und reale Projekte aus.",
+    highlights: [
+      {
+        ...DATA.skills.highlights[0],
+        label:
+          "Studien- und Praxisaufenthalt in Deutschland · 2026–27",
+      },
+      {
+        ...DATA.skills.highlights[1],
+        label: "Huawei ICT Competition 2024–25 · Computing Track",
+      },
+    ],
+    areas: [
+      {
+        ...DATA.skills.areas[0],
+        title: "Datenanalyse für fundierte Entscheidungen",
+        description:
+          "Aufbau eines Data Warehouse für Versicherungsdaten und interaktiver Dashboards. Dabei wurde ein erheblicher Verlust im Premium-Tarif aufgedeckt – eine Grundlage für Empfehlungen zu Preisgestaltung, Marketing und Revision.",
+        tools: ["Python", "pandas", "SQL", "Power BI", "Metabase"],
+      },
+      {
+        ...DATA.skills.areas[1],
+        title: "Machine Learning in der Forschung",
+        description:
+          "Anwendung von Machine Learning auf experimentelle Daten zur Wasseraufbereitung sowie Erkundung von Modellen zur Betrugserkennung – technische Analyse verbunden mit praxisnahen Fragestellungen.",
+        tools: ["scikit-learn", "PyTorch", "Entscheidungsbäume", "Random Forest"],
+      },
+      {
+        ...DATA.skills.areas[2],
+        title: "Zuverlässige Datenpipelines",
+        description:
+          "Entwicklung einer durchgängigen ETL-Lösung mit Data Warehouse im Sternschema, Datenqualitätsregeln und Audit-Logging – für eine verlässliche Grundlage der Datenanalyse.",
+        tools: ["ETL", "MySQL", "Data Warehousing", "Datenqualität"],
+      },
     ],
   },
   testimonials: {
@@ -157,7 +186,7 @@ const DATA_DE: typeof DATA = {
   },
   contact: {
     heading:
-      "Haben Sie ein Projekt im Sinn? Schreiben Sie mir – gemeinsam entwickeln wir etwas Besonderes.",
+      "Möchten Sie mehr über mich erfahren, einen Rat teilen oder passt mein Profil zu Ihrem Team? Ich freue mich auf Ihre Nachricht.",
     location: DATA.contact.location,
   },
   morphingTexts: {
@@ -189,9 +218,9 @@ export const getData = (locale: Locale) => (locale === "de" ? DATA_DE : DATA);
 export const UI_TEXT = {
   en: {
     greeting: "Hi, I'm",
-    downloadCv: "Download CV",
+    downloadCv: "CV EN",
     germanCv: "CV Deutsch",
-    viewWork: "View Work",
+    viewAllProjects: "View All Projects",
     viewDetails: "View Details",
     skills: "Skills",
     education: "Education",
@@ -214,11 +243,11 @@ export const UI_TEXT = {
     name: "Name",
     yourFullName: "Your full name",
     email: "Email",
-    subject: "Subject",
-    inquiryTopic: "Project type or inquiry topic",
+    subject: "Subject (optional)",
+    inquiryTopic: "Add a subject if you like",
     message: "Message",
     messagePlaceholder:
-      "Tell me about your project, timeline, and any specific requirements...",
+      "What would you like to build, or what would you like to know about me? Feel free to say hello.",
     sending: "Sending...",
     sendMessage: "Send Message",
     resetForm: "Reset Form",
@@ -241,9 +270,9 @@ export const UI_TEXT = {
   },
   de: {
     greeting: "Hallo, ich bin",
-    downloadCv: "Lebenslauf auf Englisch",
+    downloadCv: "CV EN",
     germanCv: "CV Deutsch",
-    viewWork: "Projekte ansehen",
+    viewAllProjects: "Alle Projekte ansehen",
     viewDetails: "Details ansehen",
     skills: "Kompetenzen",
     education: "Ausbildung",
@@ -266,11 +295,11 @@ export const UI_TEXT = {
     name: "Name",
     yourFullName: "Vor- und Nachname",
     email: "E-Mail",
-    subject: "Betreff",
-    inquiryTopic: "Projekttyp oder Anliegen",
+    subject: "Betreff (optional)",
+    inquiryTopic: "Wenn Sie möchten, nennen Sie ein Thema",
     message: "Nachricht",
     messagePlaceholder:
-      "Erzählen Sie mir von Ihrem Projekt, dem Zeitplan und besonderen Anforderungen ...",
+      "Was möchten Sie entwickeln oder über mich wissen? Schreiben Sie mir gerne!",
     sending: "Wird gesendet ...",
     sendMessage: "Nachricht senden",
     resetForm: "Formular zurücksetzen",

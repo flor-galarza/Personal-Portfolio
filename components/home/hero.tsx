@@ -1,7 +1,5 @@
 "use client";
 
-import type { PressEvent } from "@react-aria/interactions";
-
 import { motion } from "framer-motion";
 import { Button, Link } from "@heroui/react";
 import { Icon } from "@iconify/react";
@@ -25,14 +23,6 @@ export const HeroSection = ({
   const hero = getData(locale).home.hero;
   const text = getUiText(locale);
 
-  const scrollToWork = (_e: PressEvent) => {
-    const workSection = document.getElementById("work-section");
-
-    if (workSection) {
-      workSection.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
     <section className="min-h-[calc(100vh-64px)] flex items-center justify-center relative overflow-hidden bg-background">
       {showBackground && <Hole />}
@@ -46,7 +36,7 @@ export const HeroSection = ({
         >
           <motion.h1
             animate={{ opacity: 1, y: 0 }}
-            className="text-left mb-6 flex flex-col gap-1 bg-gradient-to-r from-primary-500 to-secondary-500 bg-clip-text text-transparent"
+            className="mb-6 flex flex-col gap-1 break-words bg-gradient-to-r from-primary-500 to-secondary-500 bg-clip-text text-left text-transparent"
             initial={{ opacity: 0, y: 20 }}
             transition={{ delay: 0.2, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
@@ -69,7 +59,7 @@ export const HeroSection = ({
 
           <motion.div
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center"
+            className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4"
             initial={{ opacity: 0, y: 20 }}
             transition={{ delay: 0.6, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
@@ -107,18 +97,22 @@ export const HeroSection = ({
                 {text.germanCv}
               </Button>
             </Link>
-            <Button
-              fullWidth
-              aria-label={text.viewWork}
+            <Link
+              aria-label={text.viewAllProjects}
               className="w-full sm:w-auto"
-              color="primary"
-              endContent={<Icon icon="lucide:arrow-down" />}
-              size="lg"
-              variant="bordered"
-              onPress={scrollToWork}
+              href={locale === "de" ? "/de/projects" : "/projects"}
             >
-              {text.viewWork}
-            </Button>
+              <Button
+                fullWidth
+                className="w-full sm:w-auto"
+                color="primary"
+                endContent={<Icon icon="lucide:arrow-right" />}
+                size="lg"
+                variant="bordered"
+              >
+                {text.viewAllProjects}
+              </Button>
+            </Link>
           </motion.div>
         </motion.div>
       </div>

@@ -98,7 +98,6 @@ export const ContactForm: React.FC<ContactFormProps> = ({
         </div>
 
         <Input
-          isRequired
           errorMessage={errors.subject}
           isInvalid={!!errors.subject}
           label={text.subject}

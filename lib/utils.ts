@@ -83,10 +83,9 @@ export const validateField = (
           : "Please enter a valid email address";
 
     case "subject":
-      return (
-        validateRequired(value, fieldNames.subject, locale) ||
-        validateMinLength(value, 3, fieldNames.subject, locale)
-      );
+      return value.trim()
+        ? validateMinLength(value, 3, fieldNames.subject, locale)
+        : undefined;
 
     case "message":
       return (

@@ -2,39 +2,50 @@ export const DATA = {
   home: {
     hero: {
       name: "Florencia Galarza Maumary",
-      title: "Data Scientist & Full Stack Developer",
+      title: "Data Science & Machine Learning",
       subtitle:
-        "I transform data into actionable insights and build scalable web applications.",
+        "I’m interested in how careful data analysis turns complex information into clear insights and helps businesses make more accurate, well-informed decisions.",
     },
   },
   skills: {
-    sectionTitle: "Skills & Expertise",
+    eyebrow: "FOCUS & EXPERIENCE",
+    sectionTitle: "Turning data into better decisions",
     sectionDescription:
-      "Focused on project coordination, data & analytics, CI/CD automation, and full-stack & mobile development to deliver structured, high-impact solutions.",
-    overview: [
+      "I’m building hands-on experience in data analysis and machine learning through research, insurance analytics, and real-world projects.",
+    highlights: [
       {
-        name: "Data & Analytics",
-        level: 92,
+        value: "DAAD KOSPIE",
+        label:
+          "Scholarship recipient · study and practical stay in Germany, 2026–27",
+        icon: "lucide:graduation-cap",
+      },
+      {
+        value: "2nd worldwide",
+        label: "Huawei ICT Competition 2024–25 · Computing track",
+        icon: "lucide:trophy",
+      },
+    ],
+    areas: [
+      {
+        title: "Data analysis for business decisions",
+        description:
+          "Built an insurance data warehouse and interactive dashboards, uncovering a significant loss in the Premium plan and informing pricing, marketing, and audit recommendations.",
+        icon: "lucide:chart-no-axes-combined",
+        tools: ["Python", "pandas", "SQL", "Power BI", "Metabase"],
+      },
+      {
+        title: "Machine Learning in research",
+        description:
+          "Applied machine learning to experimental water-treatment data and explored fraud-detection models, connecting technical analysis with real-world problems.",
+        icon: "lucide:brain-circuit",
+        tools: ["scikit-learn", "PyTorch", "Decision Trees", "Random Forest"],
+      },
+      {
+        title: "Reliable data pipelines",
+        description:
+          "Developed an end-to-end ETL solution with a star-schema warehouse, data-quality rules, and audit logging—turning raw data into a dependable basis for analysis.",
         icon: "lucide:database",
-        color: "primary" as const,
-      },
-      {
-        name: "Project Management & Agile",
-        level: 90,
-        icon: "lucide:kanban",
-        color: "secondary" as const,
-      },
-      {
-        name: "Full-Stack & Mobile Dev",
-        level: 88,
-        icon: "lucide:code",
-        color: "primary" as const,
-      },
-      {
-        name: "CI/CD & Automation",
-        level: 86,
-        icon: "lucide:workflow",
-        color: "secondary" as const,
+        tools: ["ETL", "MySQL", "Data Warehousing", "Data Quality"],
       },
     ],
   },
@@ -63,7 +74,7 @@ export const DATA = {
     profile: {
       name: "Florencia Galarza Maumary",
       title: "Information Systems Engineering Student & Project / Data Enthusiast",
-      image: "/profile.jpg", // Reemplaza por la URL o ruta de tu foto
+      image: "/Foto.jpeg",
       description: [
         "Final-year Information Systems Engineering student (UTN, Argentina) and DAAD KOSPIE scholarship holder, currently spending the 2026/27 academic year at TU Dresden after an intensive German course at the Herder-Institut Leipzig.",
         "My studies in advanced agile methods, data engineering, and systems development—together with team projects such as Vito and Esnal—have given me a solid foundation in planning, coordinating, and delivering work.",
@@ -268,7 +279,7 @@ export const DATA = {
   },
   contact: {
     heading:
-      "Have a project in mind? Get in touch and let's create something amazing.",
+      "Want to learn more about me, have advice to share, or think my profile could be a fit? I’d love to hear from you.",
     location: {
       address: "Dresden, Germany",
     },
